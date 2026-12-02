@@ -1,7 +1,7 @@
 import { AlertCircle, CheckCircle2, Clock3, CreditCard, ListOrdered, XCircle } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Badge, PayBadge, RegBadge } from "@/components/ui/badge";
-import { formatPrice, timeAgo } from "@/lib/utils";
+import { formatGameDate, formatPrice, formatTime, timeAgo, timeZoneLabel } from "@/lib/utils";
 
 type RegistrationSummaryData = {
   status: string;
@@ -88,7 +88,7 @@ export function RegistrationSummary({ registration, game }: Props) {
           <SummaryRow
             icon={<AlertCircle className="size-4" />}
             label="Offer expires"
-            value={timeAgo(registration.offerExpiresAt)}
+            value={`${formatGameDate(registration.offerExpiresAt)} · ${formatTime(registration.offerExpiresAt)} ${timeZoneLabel(registration.offerExpiresAt)}`}
           />
         ) : null}
         {paymentDue ? (
