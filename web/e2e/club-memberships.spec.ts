@@ -141,6 +141,13 @@ test("a later paid member receives the next waitlist offer and accepts it withou
     await bookedPage.getByRole("button", { name: "Cancel registration", exact: true }).click();
     await expect(bookedPage.getByRole("button", { name: "Join waitlist", exact: true })).toBeVisible();
     await page.reload();
+    await expect(page.getByRole("button", { name: "Accept free spot", exact: true })).toBeVisible();
+    const offer = await ros.pool.query('SELECT "offerExpiresAt" FROM "Registration" WHERE "gameId"=$1 AND "userId"=$2', [ros.openGameId, ros.userId]);
+    const expiresAt = new Date(offer.rows[0].offerExpiresAt);
+    const expiryRow = page.getByText("Offer expires", { exact: true }).locator("..");
+    await expect(expiryRow).toContainText(new Intl.DateTimeFormat("en-CA", { weekday: "short", month: "short", day: "numeric", timeZone: "America/Toronto" }).format(expiresAt));
+    await expect(expiryRow).toContainText(new Intl.DateTimeFormat("en-CA", { hour: "numeric", minute: "2-digit", hour12: true, timeZone: "America/Toronto" }).format(expiresAt));
+    await expect(expiryRow).toContainText(/E[SD]T/);
     await page.getByRole("button", { name: "Accept free spot", exact: true }).click();
     await expect(page.getByText("You're confirmed", { exact: false })).toBeVisible();
     const states = await ros.pool.query('SELECT "userId",status,"payStatus" FROM "Registration" WHERE "gameId"=$1 AND "userId"=ANY($2)', [ros.openGameId, [ros.userId, regularUserId]]);
