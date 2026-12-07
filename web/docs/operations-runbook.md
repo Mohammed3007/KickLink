@@ -1,4 +1,4 @@
-# KickLink Operations Runbook
+# Fullside Operations Runbook
 
 ## MVP Targets
 

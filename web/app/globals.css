@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /* ──────────────────────────────────────────────────────────────
-   KickLink design system: Onyx & Gold
+   Fullside design system: Onyx & Gold
    Near-black surfaces, warm gold accent, Space Grotesk display type.
    Token names are kept from the original theme, so `brand-*` is now the
    gold scale (low steps are dark gold tints for backgrounds, high steps
@@ -87,7 +87,7 @@
   --animate-rise: rise-in 0.62s cubic-bezier(0.33, 1, 0.68, 1) both;
 }
 
-/* KickLink Glass (landing + auth pages, see app/glass.css). Static so the
+/* Fullside Glass (landing + auth pages, see app/glass.css). Static so the
    variables exist even though only glass.css reads them. Named glass-*
    because `ink` is already the light text colour in the app theme. */
 @theme static {

@@ -12,7 +12,7 @@ import { Audience, FeaturesIntro, Pricing, Quote } from "@/components/landing/se
 import { Contact } from "@/components/landing/contact";
 import { LandingFooter } from "@/components/landing/landing-footer";
 
-// KickLink Glass landing page; design in docs/design/kicklink-glass.
+// Fullside Glass landing page; design in docs/design/kicklink-glass.
 export default function LandingPage() {
   return (
     <div className="kl kl-land">

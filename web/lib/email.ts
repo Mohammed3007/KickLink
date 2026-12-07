@@ -1,7 +1,7 @@
 import { Resend } from "resend";
 import { publicAppUrl } from "@/lib/runtime";
 
-const FROM = process.env.EMAIL_FROM || "KickLink <onboarding@resend.dev>";
+const FROM = process.env.EMAIL_FROM || "Fullside <onboarding@resend.dev>";
 const resend = process.env.RESEND_API_KEY
   ? new Resend(process.env.RESEND_API_KEY)
   : null;
@@ -31,7 +31,7 @@ async function send({ to, subject, html, text, replyTo }: Mail) {
 function shell(title: string, body: string, cta: { href: string; label: string }) {
   return `<!doctype html><html><body style="margin:0;background:#08080a;font-family:-apple-system,Segoe UI,Roboto,sans-serif">
   <div style="max-width:480px;margin:0 auto;padding:32px 20px">
-    <div style="font-size:22px;font-weight:700;color:#f5f3ef;margin-bottom:24px">Kick<span style="color:#e7b95a">Link</span></div>
+    <div style="font-size:22px;font-weight:700;color:#f5f3ef;margin-bottom:24px">Full<span style="color:#e7b95a">side</span></div>
     <div style="background:#141418;border-radius:18px;padding:28px;border:1px solid rgba(231,185,90,0.2)">
       <h1 style="font-size:20px;color:#f7f5f0;margin:0 0 12px">${title}</h1>
       <p style="font-size:15px;line-height:1.6;color:#a29a8c;margin:0 0 24px">${body}</p>
@@ -45,11 +45,11 @@ export async function sendVerificationEmail(to: string, token: string) {
   const href = `${appUrl()}/verify?token=${token}`;
   await send({
     to,
-    subject: "Verify your KickLink email",
+    subject: "Verify your Fullside email",
     text: `Confirm your email: ${href}`,
     html: shell(
       "Confirm your email",
-      "Welcome to KickLink! Tap below to verify your email and start joining games.",
+      "Welcome to Fullside! Tap below to verify your email and start joining games.",
       { href, label: "Verify email" }
     ),
   });
@@ -59,7 +59,7 @@ export async function sendPasswordResetEmail(to: string, token: string) {
   const href = `${appUrl()}/reset?token=${token}`;
   await send({
     to,
-    subject: "Reset your KickLink password",
+    subject: "Reset your Fullside password",
     text: `Reset your password: ${href}`,
     html: shell(
       "Reset your password",

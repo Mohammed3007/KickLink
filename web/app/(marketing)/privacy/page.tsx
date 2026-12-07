@@ -7,8 +7,8 @@ const sections: LegalSection[] = [
   {
     heading: "Who we are",
     body: [
-      `KickLink is operated by ${LEGAL.operator}. This policy explains what personal information we collect when you use KickLink, why, and the choices you have. We handle personal information in line with Canada's Personal Information Protection and Electronic Documents Act (PIPEDA) and, for people in Quebec, the Act respecting the protection of personal information in the private sector (Law 25).`,
-      `The person responsible for protecting personal information at KickLink is ${LEGAL.privacyOfficer}. To reach them, ${contactLine()}.`,
+      `Fullside is operated by ${LEGAL.operator}. This policy explains what personal information we collect when you use Fullside, why, and the choices you have. We handle personal information in line with Canada's Personal Information Protection and Electronic Documents Act (PIPEDA) and, for people in Quebec, the Act respecting the protection of personal information in the private sector (Law 25).`,
+      `The person responsible for protecting personal information at Fullside is ${LEGAL.privacyOfficer}. To reach them, ${contactLine()}.`,
     ],
   },
   {
@@ -33,7 +33,7 @@ const sections: LegalSection[] = [
         "To let organizers manage their clubs: rosters, waitlists, attendance and payments.",
         "To process payments and refunds through Stripe.",
         "To protect the service, for example by rate limiting sign-in attempts.",
-        "To understand, in aggregate, how KickLink is used so we can improve it.",
+        "To understand, in aggregate, how Fullside is used so we can improve it.",
       ],
       "We only email you about your account and your games. We don't send marketing emails without your consent.",
       "We do not sell your personal information, use it for advertising, or build profiles of you.",
@@ -42,7 +42,7 @@ const sections: LegalSection[] = [
   {
     heading: "Who can see your information",
     body: [
-      "Members of a club can see the names and avatars of other players registered for that club's games. Club organizers can also see your email, registration and payment status, and attendance for their club. KickLink administrators can access data when needed to operate and support the service.",
+      "Members of a club can see the names and avatars of other players registered for that club's games. Club organizers can also see your email, registration and payment status, and attendance for their club. Fullside administrators can access data when needed to operate and support the service.",
       "We share data with service providers who process it on our behalf: Stripe (payments), Resend (email delivery), Google (if you choose Google sign-in), and our hosting and database providers. These providers may store data outside Canada, including in the United States.",
     ],
   },

@@ -32,7 +32,7 @@ export default async function LoginPage({
       <LoginForm returnTo={returnTo} delay={google ? 0.3 : 0.18} />
 
       <AuthFooter delay={0.42}>
-        New to KickLink? <GoldLink href="/signup">Create an account</GoldLink>
+        New to Fullside? <GoldLink href="/signup">Create an account</GoldLink>
       </AuthFooter>
     </>
   );

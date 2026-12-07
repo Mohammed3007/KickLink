@@ -55,7 +55,7 @@ export default async function OrganizerApplyPage({
   return (
     <OrganizerPageShell
       title="Apply to organize"
-      subtitle="Tell us about the pickup group you want to run on KickLink."
+      subtitle="Tell us about the pickup group you want to run on Fullside."
       active="/manage"
       backHref="/manage"
       compact

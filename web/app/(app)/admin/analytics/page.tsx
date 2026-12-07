@@ -60,7 +60,7 @@ export default async function AdminAnalyticsPage({
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <h1 className="text-2xl font-bold tracking-[-0.02em] text-ink">Analytics</h1>
-            <p className="mt-1 text-ink-2">Traffic and activity across KickLink.</p>
+            <p className="mt-1 text-ink-2">Traffic and activity across Fullside.</p>
           </div>
           <div className="flex flex-wrap gap-2">
             <Link href="/admin/leads">

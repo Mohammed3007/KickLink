@@ -6,7 +6,7 @@ import { useLiteMotion, useLiveMotion } from "@/components/glass/use-live-motion
 
 const WORDS: [string, string?][] = [
   ["The"], ["group"], ["chat"], ["was", "muted"], ["never", "muted"], ["a", "muted"], ["roster.", "muted"],
-  ["KickLink"], ["locks", "hl"], ["the", "hl"], ["lineup,", "hl"], ["takes"], ["the"], ["fee"], ["and"],
+  ["Fullside"], ["locks", "hl"], ["the", "hl"], ["lineup,", "hl"], ["takes"], ["the"], ["fee"], ["and"],
   ["fills", "okc"], ["the", "okc"], ["gap.", "okc"],
 ];
 

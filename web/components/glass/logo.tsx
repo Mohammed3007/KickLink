@@ -1,9 +1,9 @@
 import Link from "next/link";
 
-/** Two interlocking gold rings + the wide KICKLINK wordmark. */
+/** Two interlocking gold rings + the wide FULLSIDE wordmark. */
 export function GlassLogo({ href = "/", animated = false }: { href?: string; animated?: boolean }) {
   return (
-    <Link className="logo" href={href} aria-label="KickLink home">
+    <Link className="logo" href={href} aria-label="Fullside home">
       <svg
         className={animated ? "rings-link" : undefined}
         width="28"
@@ -17,7 +17,7 @@ export function GlassLogo({ href = "/", animated = false }: { href?: string; ani
         <circle className="r1" cx="12" cy="16" r="7.5" />
         <circle className="r2" cx="20" cy="16" r="7.5" />
       </svg>
-      <span>KickLink</span>
+      <span>Fullside</span>
     </Link>
   );
 }

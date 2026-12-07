@@ -1,4 +1,4 @@
-# KickLink — web app
+# Fullside — web app
 
 Pickup-sports club management: private clubs, games, payments, waitlists and
 weekly per-game series. Next.js 16 (App Router) · Postgres + Prisma · Auth.js · Tailwind v4.

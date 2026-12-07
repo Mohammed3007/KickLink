@@ -1,7 +1,7 @@
 // Operator details shown on the privacy policy and terms. Set these per
 // deployment; the startup config check warns while they are missing.
 export const LEGAL = {
-  operator: process.env.NEXT_PUBLIC_LEGAL_NAME?.trim() || "KickLink",
+  operator: process.env.NEXT_PUBLIC_LEGAL_NAME?.trim() || "Fullside",
   contactEmail: process.env.NEXT_PUBLIC_SUPPORT_EMAIL?.trim() || "",
   jurisdiction: process.env.NEXT_PUBLIC_LEGAL_JURISDICTION?.trim() || "Ontario, Canada",
   // Quebec's Law 25 requires publishing who is responsible for personal

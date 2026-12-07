@@ -7,7 +7,7 @@ import { GlassLogo } from "@/components/glass/logo";
 import { useLiveMotion } from "@/components/glass/use-live-motion";
 
 const POP = cubicBezier(0.34, 1.56, 0.64, 1);
-const LETTERS = "KICKLINK".split("");
+const LETTERS = "FULLSIDE".split("");
 
 function Letter({ ch, i, progress, live }: { ch: string; i: number; progress: MotionValue<number>; live: boolean }) {
   // This letter's own 0..1 slice of the footer's entrance, eased with overshoot.
@@ -48,7 +48,7 @@ export function LandingFooter() {
           ))}
         </div>
         <div className="fbot">
-          <span>© 2026 KickLink</span>
+          <span>© 2026 Fullside</span>
           <span>Ottawa, ON</span>
         </div>
       </div>

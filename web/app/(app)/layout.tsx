@@ -63,7 +63,7 @@ function DatabaseSetupMessage() {
         <p className="text-xs font-bold uppercase tracking-wide text-brand-700">
           Deployment setup needed
         </p>
-        <h1 className="mt-2 text-2xl font-black text-ink">KickLink cannot reach the database</h1>
+        <h1 className="mt-2 text-2xl font-black text-ink">Fullside cannot reach the database</h1>
         <p className="mt-3 text-sm leading-6 text-ink-2">
           The app is deployed, but the production database connection or migrations are not ready.
           Set `DATABASE_URL` in Vercel and run `npm run db:deploy` from the `web` folder against

@@ -35,7 +35,7 @@ export function SiteHeader() {
       )}
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
-        <Link href="/" aria-label="KickLink home">
+        <Link href="/" aria-label="Fullside home">
           <Logo size={32} light={!scrolled} />
         </Link>
 

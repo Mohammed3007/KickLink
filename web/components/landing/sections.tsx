@@ -16,7 +16,7 @@ export function FeaturesIntro() {
         The clean operating system for <span className="hl">weekly games.</span>
       </h2>
       <p className="lede">
-        KickLink keeps the player experience fast while giving organizers the controls they need behind the scenes.
+        Fullside keeps the player experience fast while giving organizers the controls they need behind the scenes.
       </p>
     </BlurUp>
   );
@@ -51,7 +51,7 @@ export function Quote() {
             <svg width="56" height="44" viewBox="0 0 56 44" aria-hidden="true" style={{ color: "var(--gold)" }}>
               <path fill="currentColor" d="M0 44V27C0 12 7 3 21 0l3 6c-7 2-11 7-11 14h10v24H0zm32 0V27C32 12 39 3 53 0l3 6c-7 2-11 7-11 14h10v24H32z" />
             </svg>
-            <blockquote>[ORGANIZER QUOTE: one line on what changed after moving the club to KickLink.]</blockquote>
+            <blockquote>[ORGANIZER QUOTE: one line on what changed after moving the club to Fullside.]</blockquote>
             <figcaption>[NAME] · [ROLE], [CLUB]</figcaption>
           </figure>
         </BlurUp>

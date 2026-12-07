@@ -5,9 +5,10 @@ import { AnalyticsTracker } from "@/components/analytics/analytics-tracker";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  applicationName: "Fullside",
   title: {
-    default: "KickLink — Pickup games, organized",
-    template: "%s · KickLink",
+    default: "Fullside — Pickup games, organized",
+    template: "%s · Fullside",
   },
   description:
     "Run private pickup games for any sport. Clubs, games, payments and waitlists, all in one app.",

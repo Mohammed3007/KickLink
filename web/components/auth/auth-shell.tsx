@@ -95,7 +95,7 @@ function PassingScene() {
 }
 
 /**
- * KickLink Glass auth layout (docs/design/kicklink-glass): brand panel with
+ * Fullside Glass auth layout (docs/design/kicklink-glass): brand panel with
  * the passing scene on the left, the page's form in a tilting glass card on
  * the right. Below 980px the panel stacks on top and the features hide.
  */
@@ -104,7 +104,7 @@ export function AuthShell({ children }: { children: ReactNode }) {
     <div className="kl kl-auth">
       <GlassBackdrop glows={3} />
 
-      <section className="art" aria-label="About KickLink">
+      <section className="art" aria-label="About Fullside">
         <GlassLogo animated />
         <div style={{ marginTop: "clamp(28px, 5vh, 64px)" }}>
           <span {...rise(0.2)} className="eyebrow rise">Your club, sorted</span>

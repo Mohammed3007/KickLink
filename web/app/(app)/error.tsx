@@ -21,7 +21,7 @@ export default function AppError({
         <p className="text-xs font-bold uppercase tracking-wide text-brand-700">
           Something needs attention
         </p>
-        <h1 className="mt-2 text-2xl font-black text-ink">KickLink could not load this page</h1>
+        <h1 className="mt-2 text-2xl font-black text-ink">Fullside could not load this page</h1>
         <p className="mt-3 text-sm leading-6 text-ink-2">
           Try again. If this is production, check `/api/health` and confirm the Vercel environment
           variables and database migrations are applied.
