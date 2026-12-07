@@ -1,6 +1,6 @@
-# KickLink Internal API
+# Fullside Internal API
 
-KickLink primarily uses Next.js server actions. Public route handlers are intentionally small.
+Fullside primarily uses Next.js server actions. Public route handlers are intentionally small.
 
 ## `POST /api/analytics/track`
 

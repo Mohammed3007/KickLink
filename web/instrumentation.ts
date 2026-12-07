@@ -12,7 +12,7 @@ export async function register() {
     for (const problem of fatal) {
       console.error(JSON.stringify({ level: "error", msg: "config", detail: problem }));
     }
-    throw new Error(`KickLink is misconfigured: ${fatal.join(" ")}`);
+    throw new Error(`Fullside is misconfigured: ${fatal.join(" ")}`);
   }
 }
 

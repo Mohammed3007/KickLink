@@ -31,7 +31,7 @@ export function Hero() {
         <div className="hero-grid">
           <div>
             <p className="lede rise" style={d(700)}>
-              KickLink helps private pickup clubs manage rosters, payments, waitlists and attendance for any sport,
+              Fullside helps private pickup clubs manage rosters, payments, waitlists and attendance for any sport,
               without the group chat scramble.
             </p>
             <div className="ctas rise" style={d(820)}>
@@ -56,7 +56,7 @@ export function Hero() {
             <p className="fine rise" style={d(920)}>
               Free for players. Built for clubs that play every week.
             </p>
-            <ul className="pills rise" style={d(1000)} aria-label="Sports clubs run on KickLink">
+            <ul className="pills rise" style={d(1000)} aria-label="Sports clubs run on Fullside">
               {SPORTS.map((s) => (
                 <li key={s}>{s}</li>
               ))}

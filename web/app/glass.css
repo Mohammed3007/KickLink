@@ -1,5 +1,5 @@
 /*
- * KickLink Glass: the marketing landing and auth pages.
+ * Fullside Glass: the marketing landing and auth pages.
  * Ported from docs/design/kicklink-glass/reference. Everything is scoped under
  * .kl (keyframes prefixed kl-) so the in-app screens keep their own styles.
  * Base styles are final states; animations only set starting states, so the

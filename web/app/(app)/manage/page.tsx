@@ -289,7 +289,7 @@ function OrganizerEmptyState({ organizerApproved }: { organizerApproved: boolean
             <Users className="size-7" />
           </span>
           <h1 className="mt-5 text-3xl font-black tracking-[-0.035em] text-[#f4efe3] sm:text-4xl">
-            Build your first KickLink club
+            Build your first Fullside club
           </h1>
           <p className="mx-auto mt-3 max-w-md text-sm leading-6 text-[#c8c4b7]">
             {organizerApproved

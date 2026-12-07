@@ -5,7 +5,7 @@ import { db } from "@/lib/db";
 
 export class DatabaseUnavailableError extends Error {
   constructor(cause: unknown) {
-    super("KickLink could not reach the database.");
+    super("Fullside could not reach the database.");
     this.name = "DatabaseUnavailableError";
     this.cause = cause;
   }

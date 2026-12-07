@@ -1,6 +1,6 @@
 import { cn } from "@/lib/utils";
 
-/** Two linked rings: the KickLink mark. */
+/** Two linked rings: the Fullside mark. */
 function Rings({ size, color }: { size: number; color: string }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden>
@@ -46,7 +46,7 @@ export function Wordmark({
   className,
 }: {
   size?: number;
-  /** Single colour, no gold "Link". */
+  /** Single colour, no gold "side". */
   plain?: boolean;
   className?: string;
 }) {
@@ -55,7 +55,7 @@ export function Wordmark({
       className={cn("font-display font-bold tracking-[-0.01em] text-[#f5f3ef]", className)}
       style={{ fontSize: size }}
     >
-      Kick<span className={plain ? undefined : "text-brand-600"}>Link</span>
+      Full<span className={plain ? undefined : "text-brand-600"}>side</span>
     </span>
   );
 }

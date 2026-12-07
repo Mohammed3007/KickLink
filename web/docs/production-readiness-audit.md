@@ -1,4 +1,4 @@
-# KickLink Production-Readiness Audit
+# Fullside Production-Readiness Audit
 
 Date: 2026-10-22 (supersedes the 2026-06-28 audit). Payment, waitlist,
 workflow and browser-test notes updated 2026-11-10. ROS memberships, pricing,

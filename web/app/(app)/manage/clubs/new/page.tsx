@@ -12,7 +12,7 @@ export default async function NewClubPage() {
     return (
       <OrganizerPageShell
         title="Organizer approval required"
-        subtitle="KickLink reviews new organizers before they can create clubs and collect player payments."
+        subtitle="Fullside reviews new organizers before they can create clubs and collect player payments."
         active="/manage"
         backHref="/manage"
         compact

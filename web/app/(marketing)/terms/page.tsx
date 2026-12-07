@@ -8,7 +8,7 @@ const sections: LegalSection[] = [
   {
     heading: "The service",
     body: [
-      `KickLink, operated by ${LEGAL.operator}, is a tool that helps organizers run private pickup sports clubs and helps players join their games. By creating an account or using KickLink you agree to these terms.`,
+      `Fullside, operated by ${LEGAL.operator}, is a tool that helps organizers run private pickup sports clubs and helps players join their games. By creating an account or using Fullside you agree to these terms.`,
     ],
   },
   {
@@ -20,14 +20,14 @@ const sections: LegalSection[] = [
   {
     heading: "Clubs and organizers",
     body: [
-      "Clubs are run by independent organizers, not by KickLink. Organizers set game times, venues, prices and rules, and are responsible for running their games safely and for their own obligations, including any facility rules, insurance and taxes.",
-      "Organizers must be approved before creating a club and must not use KickLink to collect money for games they do not intend to run.",
+      "Clubs are run by independent organizers, not by Fullside. Organizers set game times, venues, prices and rules, and are responsible for running their games safely and for their own obligations, including any facility rules, insurance and taxes.",
+      "Organizers must be approved before creating a club and must not use Fullside to collect money for games they do not intend to run.",
     ],
   },
   {
     heading: "Payments and refunds",
     body: [
-      "Online payments are processed by Stripe and paid out to the organizer's connected Stripe account. KickLink may charge a platform fee, which is included in the price shown at checkout.",
+      "Online payments are processed by Stripe and paid out to the organizer's connected Stripe account. Fullside may charge a platform fee, which is included in the price shown at checkout.",
       `Unless a game states otherwise: ${DEFAULT_REFUND_POLICY} If an organizer removes you from a game, or a payment arrives after a game has filled, your card payment is refunded in full. Refunds go back to the original payment method and usually appear within 5 to 10 business days.`,
       "Payments made to an organizer in person are between you and the organizer.",
     ],
@@ -53,13 +53,13 @@ const sections: LegalSection[] = [
   {
     heading: "Participation risk",
     body: [
-      "Sports involve a risk of injury. You take part in games at your own risk. KickLink does not run games, inspect venues or supervise play.",
+      "Sports involve a risk of injury. You take part in games at your own risk. Fullside does not run games, inspect venues or supervise play.",
     ],
   },
   {
     heading: "Disclaimers and liability",
     body: [
-      "KickLink is provided \"as is\". To the fullest extent permitted by law, we are not liable for indirect or consequential losses, or for the acts of organizers or other players. Our total liability for any claim is limited to the fees you paid to KickLink in the 12 months before the claim.",
+      "Fullside is provided \"as is\". To the fullest extent permitted by law, we are not liable for indirect or consequential losses, or for the acts of organizers or other players. Our total liability for any claim is limited to the fees you paid to Fullside in the 12 months before the claim.",
     ],
   },
   {
