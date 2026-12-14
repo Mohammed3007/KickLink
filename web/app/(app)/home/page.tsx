@@ -10,7 +10,7 @@ import { Badge } from "@/components/ui/badge";
 import { Avatar } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Countdown } from "@/components/app/countdown";
-import { formatPrice, timeAgo } from "@/lib/utils";
+import { APP_TIME_ZONE, formatPrice, timeAgo } from "@/lib/utils";
 
 export default async function HomePage() {
   const user = await requireUser();
@@ -33,6 +33,7 @@ export default async function HomePage() {
     weekday: "long",
     month: "long",
     day: "numeric",
+    timeZone: APP_TIME_ZONE,
   }).format(new Date());
 
   const hasAttention = !!activeOffer || unpaid.length > 0;
