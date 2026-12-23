@@ -160,11 +160,11 @@ test("a later paid member receives the next waitlist offer and accepts it withou
     await page.goto(`/games/${ros.openGameId}/participants`);
     await expect(page.getByRole("heading", { name: "Confirmed · 0/1", exact: true })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Spot offers · 1", exact: true })).toBeVisible();
-    await expect(page.getByText("ROS player", { exact: true })).toHaveCount(1);
+    await expect(page.getByRole("main").getByText("ROS player", { exact: true })).toHaveCount(1);
     await bookedPage.goto(`/manage/games/${ros.openGameId}`);
     await expect(bookedPage.getByRole("heading", { name: "Roster · 0/1", exact: true })).toBeVisible();
     await expect(bookedPage.getByRole("heading", { name: "Spot offers · 1", exact: true })).toBeVisible();
-    await expect(bookedPage.getByText("ROS player", { exact: true })).toHaveCount(1);
+    await expect(bookedPage.getByRole("main").getByText("ROS player", { exact: true })).toHaveCount(1);
     await page.goto(`/games/${ros.openGameId}`);
     const offer = await ros.pool.query('SELECT "offerExpiresAt" FROM "Registration" WHERE "gameId"=$1 AND "userId"=$2', [ros.openGameId, ros.userId]);
     const expiresAt = new Date(offer.rows[0].offerExpiresAt);
