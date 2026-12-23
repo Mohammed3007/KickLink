@@ -4,9 +4,9 @@
 
 - `main` requires a pull request, an up-to-date passing `web` CI check and resolved conversations, including for administrators. Force pushes and branch deletion are blocked. No additional reviewer is required for this single-maintainer repository.
 - Neon project `gentle-unit-59250412`, production branch `br-wandering-rain-ah0kls31`, has a manual snapshot captured at 14:34:02 UTC. The console confirmed creation. It has no expiry.
-- Neon Free currently retains six hours of history and permits one manual snapshot. Scheduled snapshots require a plan upgrade; daily backups and a restore drill are not yet verified.
+- Neon Free currently retains six hours of history and permits one manual snapshot. Scheduled snapshots require a plan upgrade; daily scheduled backups still need an upgrade. A snapshot was restored to isolated branch `br-cool-king-ahrqx4ij`; read-only checks returned 32 users, 42 games, 96 registrations, 8 payments and 2 membership invoices. This verifies database-level recovery, not a full application failover drill. Production connections were not changed.
 - Vercel environment configuration is blocked by the account's 2FA setup prompt. Do not skip this security step.
-- Resend currently shows only `panenkam.com` as a verified sender domain. A Fullside sender choice is pending. No sender from the other product has been reused.
+- The owner purchased `fullside.net` in Cloudflare and authorized using it for the website and transactional email. Resend domain `bf45df00-400a-4136-bdc1-f7b7c3769ba2` has been added; DNS verification and production sender configuration are in progress. No sender from the other product has been reused.
 - Stripe remains in sandbox. No billing keys, subscriptions or connected accounts were changed.
 
 ## Scheduled checks
