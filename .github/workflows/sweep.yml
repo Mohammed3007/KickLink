@@ -11,6 +11,13 @@ on:
     - cron: "*/10 * * * *"
   workflow_dispatch:
 
+permissions:
+  contents: read
+
+concurrency:
+  group: production-sweep
+  cancel-in-progress: false
+
 jobs:
   sweep:
     if: ${{ vars.APP_URL != '' }}
@@ -22,4 +29,6 @@ jobs:
           APP_URL: ${{ vars.APP_URL }}
           CRON_SECRET: ${{ secrets.CRON_SECRET }}
         run: |
-          curl --fail-with-body -sS -H "Authorization: Bearer ${CRON_SECRET}" "${APP_URL%/}/api/cron/sweep"
+          test -n "$CRON_SECRET" || { echo 'CRON_SECRET is not configured.'; exit 1; }
+          curl --fail --silent --show-error --connect-timeout 10 --max-time 240 \
+            --output /dev/null -H "Authorization: Bearer ${CRON_SECRET}" "${APP_URL%/}/api/cron/sweep"
