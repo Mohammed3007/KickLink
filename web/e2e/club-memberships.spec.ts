@@ -96,6 +96,20 @@ test("only organizers can enable memberships and create leagues", async ({ page,
   await expect(page.getByLabel("Monthly membership (CAD)")).toHaveCount(0);
 });
 
+test("cancelled renewal shows the full access end date and retains member benefits", async ({ page, ros }) => {
+  const expiryYear = new Date().getUTCFullYear() + 2;
+  const paidThrough = new Date(Date.UTC(expiryYear, 0, 2, 2));
+  await ros.pool.query('UPDATE "ClubSubscription" SET "cancelAtPeriodEnd"=true,"paidThrough"=$1 WHERE id=$2', [paidThrough.toISOString(), ros.subscriptionId]);
+  await login(page, ros.email);
+  await page.goto(`/clubs/${ros.handle}/membership`);
+  await expect(page.getByText(`Access ends Jan 1, ${expiryYear}.`, { exact: true })).toBeVisible();
+  await expect(page.getByText(/Automatic renewal is cancelled/)).toBeVisible();
+  await expect(page.getByText(/Renews automatically at the selected rate/)).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Join league", exact: true })).toBeEnabled();
+  await page.goto(`/games/${ros.memberGameId}`);
+  await expect(page.getByRole("button", { name: "Reserve free spot", exact: true })).toBeVisible();
+});
+
 test("organizers create weekly league sessions with member access and pricing", async ({ page, ros }) => {
   await ros.pool.query('UPDATE "Membership" SET role=$1 WHERE "orgId"=$2 AND "userId"=$3', ["ORGANIZER", ros.orgId, ros.userId]);
   await login(page, ros.email);
@@ -124,6 +138,7 @@ test("a later paid member receives the next waitlist offer and accepts it withou
       await ros.pool.query('INSERT INTO "User" (id,name,email,"passwordHash","emailVerified") VALUES ($1,$2,$3,$4,now())', [id, name, `${id}@example.test`, await bcrypt.hash("test-password", 4)]);
       await ros.pool.query('INSERT INTO "Membership" (id,"orgId","userId") VALUES ($1,$2,$3)', [randomUUID(), ros.orgId, id]);
     }
+    await ros.pool.query('UPDATE "Membership" SET role=$1 WHERE "orgId"=$2 AND "userId"=$3', ["ORGANIZER", ros.orgId, bookedUserId]);
     await ros.pool.query('UPDATE "Game" SET capacity=1,model=$1,"priceCents"=0,"memberPriceCents"=0 WHERE id=$2', ["FREE", ros.openGameId]);
     await ros.pool.query('INSERT INTO "Registration" (id,"userId","gameId",status,"payStatus","priceCents","updatedAt") VALUES ($1,$2,$3,$4,$5,0,now())', [randomUUID(), bookedUserId, ros.openGameId, "CONFIRMED", "FREE"]);
     await ros.pool.query('INSERT INTO "Registration" (id,"userId","gameId",status,"waitlistPos","waitlistedAt","updatedAt") VALUES ($1,$2,$3,$4,1,$5,now())', [randomUUID(), regularUserId, ros.openGameId, "WAITLISTED", new Date(Date.now() - 60_000)]);
@@ -142,6 +157,15 @@ test("a later paid member receives the next waitlist offer and accepts it withou
     await expect(bookedPage.getByRole("button", { name: "Join waitlist", exact: true })).toBeVisible();
     await page.reload();
     await expect(page.getByRole("button", { name: "Accept free spot", exact: true })).toBeVisible();
+    await page.goto(`/games/${ros.openGameId}/participants`);
+    await expect(page.getByRole("heading", { name: "Confirmed · 0/1", exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Spot offers · 1", exact: true })).toBeVisible();
+    await expect(page.getByRole("main").getByText("ROS player", { exact: true })).toHaveCount(1);
+    await bookedPage.goto(`/manage/games/${ros.openGameId}`);
+    await expect(bookedPage.getByRole("heading", { name: "Roster · 0/1", exact: true })).toBeVisible();
+    await expect(bookedPage.getByRole("heading", { name: "Spot offers · 1", exact: true })).toBeVisible();
+    await expect(bookedPage.getByRole("main").getByText("ROS player", { exact: true })).toHaveCount(1);
+    await page.goto(`/games/${ros.openGameId}`);
     const offer = await ros.pool.query('SELECT "offerExpiresAt" FROM "Registration" WHERE "gameId"=$1 AND "userId"=$2', [ros.openGameId, ros.userId]);
     const expiresAt = new Date(offer.rows[0].offerExpiresAt);
     const expiryRow = page.getByText("Offer expires", { exact: true }).locator("..");

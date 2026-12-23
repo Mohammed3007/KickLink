@@ -26,7 +26,7 @@ export default async function ManageGamePage({
   const unpaid = game.confirmed.filter((registration) => registration.status === "PROVISIONAL");
   const presentCount = game.confirmed.filter((registration) => registration.attendance?.status === "PRESENT").length;
   const noShowCount = game.confirmed.filter((registration) => registration.attendance?.status === "NO_SHOW").length;
-  const offers = game.registrations.filter((registration) => registration.status === "OFFERED");
+  const offers = game.offers;
   const cancelled = game.registrations
     .filter((registration) => registration.status === "CANCELLED")
     .slice()

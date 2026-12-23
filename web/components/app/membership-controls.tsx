@@ -38,7 +38,7 @@ export function MembershipControls({ orgId, monthlyCents, yearlyCents, active, h
       <Button loading={pending} onClick={() => run(() => startClubMembership(orgId, "MONTHLY"))}>Join · {formatPrice(monthlyCents)}/month</Button>
       <Button loading={pending} onClick={() => run(() => startClubMembership(orgId, "YEARLY"))}>Join · {formatPrice(yearlyCents)}/year</Button>
     </div>}
-    <p className="text-sm text-ink-2">Prices in CAD. Renews automatically at the selected rate. Cancel renewal at any time; access continues through your paid period. Session fees are separate.</p>
+    <p className="text-sm text-ink-2">Prices in CAD. {cancelAtPeriodEnd ? "Automatic renewal is cancelled. Access continues through your paid period." : "Renews automatically at the selected rate. Cancel renewal at any time; access continues through your paid period."} Session fees are separate.</p>
     {checkoutReturned && !active && <p role="status" className="text-sm text-ink-2">Checking your payment. Membership benefits start after payment confirmation.</p>}
     <div className="flex flex-wrap gap-2">
       <Button variant="secondary" loading={pending} onClick={() => run(() => refreshClubMembership(orgId))}>Check membership status</Button>

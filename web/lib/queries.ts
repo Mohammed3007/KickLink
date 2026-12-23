@@ -76,8 +76,9 @@ export async function getGame(gameId: string, viewerId: string) {
   }));
 
   const confirmed = registrations.filter((r) =>
-    OCCUPYING.includes(r.status as (typeof OCCUPYING)[number])
+    r.status === "CONFIRMED" || r.status === "PROVISIONAL"
   );
+  const offers = registrations.filter((r) => r.status === "OFFERED");
   const waitlist = registrations
     .filter((r) => r.status === "WAITLISTED")
     .sort((a, b) => (a.waitlistPos ?? 999) - (b.waitlistPos ?? 999));
@@ -99,6 +100,7 @@ export async function getGame(gameId: string, viewerId: string) {
     effectiveModel: viewerPrice === 0 ? "FREE" as const : game.model,
     registrations,
     confirmed,
+    offers,
     waitlist,
     taken,
     spotsLeft,

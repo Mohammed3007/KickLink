@@ -4,6 +4,7 @@ import {
   APP_TIME_ZONE,
   formatDateChipParts,
   formatGameDate,
+  formatMembershipDate,
   formatTime,
 } from "../lib/utils";
 
@@ -19,4 +20,9 @@ test("game date and checkout formatting use the shared app timezone", () => {
     day: "2",
     month: "JUL",
   });
+});
+
+test("membership expiry includes its year and respects the app timezone", () => {
+  assert.equal(formatMembershipDate(new Date("2027-01-01T02:00:00.000Z")), "Dec 31, 2026");
+  assert.equal(formatMembershipDate(new Date("2027-12-23T13:00:00.000Z")), "Dec 23, 2027");
 });
