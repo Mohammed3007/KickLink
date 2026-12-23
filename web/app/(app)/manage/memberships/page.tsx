@@ -5,7 +5,7 @@ import { hasPaidMembership } from "@/lib/membership-policy";
 import { OrganizerPageShell } from "@/components/app/organizer-shell";
 import { MembershipSettings, LeagueForm } from "@/components/app/membership-settings";
 import { Card } from "@/components/ui/card";
-import { formatGameDate, formatPrice } from "@/lib/utils";
+import { formatMembershipDate, formatPrice } from "@/lib/utils";
 
 export default async function ManageMembershipsPage() {
   const user = await requireUser();
@@ -29,7 +29,7 @@ export default async function ManageMembershipsPage() {
       {org.memberships.map((member) => <div key={member.id} className="border-t border-line pt-3 text-sm">
         <p className="font-semibold">{member.user.name} · {member.user.email}</p>
         <p>{hasPaidMembership(member.subscription) ? "Active" : "Not active"} · {member.subscription?.plan.toLowerCase()} · {member.subscription?.cancelAtPeriodEnd ? "Renewal cancelled" : member.subscription?.status}</p>
-        {member.subscription?.paidThrough && <p>Paid through {formatGameDate(member.subscription.paidThrough)}</p>}
+        {member.subscription?.paidThrough && <p>Paid through {formatMembershipDate(member.subscription.paidThrough)}</p>}
       </div>)}
     </Card>)}</div>
   </OrganizerPageShell>;

@@ -7,7 +7,7 @@ import { MembershipControls, JoinLeagueButton } from "@/components/app/membershi
 import { BackHeader } from "@/components/app/back-header";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { formatGameDate, formatPrice } from "@/lib/utils";
+import { formatGameDate, formatMembershipDate, formatPrice } from "@/lib/utils";
 
 export default async function MembershipPage({ params, searchParams }: {
   params: Promise<{ handle: string }>; searchParams: Promise<{ checkout?: string }>;
@@ -28,7 +28,7 @@ export default async function MembershipPage({ params, searchParams }: {
       <Card className="space-y-4 p-5">
         <div className="flex flex-wrap items-center justify-between gap-3"><h1 className="text-2xl font-bold">One club. Every league.</h1><Badge tone={active ? "ok" : "neutral"}>{active ? "Active member" : "Not active"}</Badge></div>
         <p className="text-ink-2">Membership unlocks {org.name}&apos;s leagues and member-only pickup sessions, member prices on open sessions{org.memberWaitlistPriority ? ", and member-first waitlists" : ""}.</p>
-        {subscription?.paidThrough && <p className="text-sm">{subscription.cancelAtPeriodEnd ? "Access ends" : active ? "Paid through" : "Last paid through"} {formatGameDate(subscription.paidThrough)}.</p>}
+        {subscription?.paidThrough && <p className="text-sm">{subscription.cancelAtPeriodEnd ? "Access ends" : active ? "Paid through" : "Last paid through"} {formatMembershipDate(subscription.paidThrough)}.</p>}
         {org.membershipEnabled ? <MembershipControls orgId={org.id} monthlyCents={org.monthlyMembershipCents} yearlyCents={org.yearlyMembershipCents} active={active} hasSubscription={!!subscription?.stripeSubscriptionId} cancelAtPeriodEnd={subscription?.cancelAtPeriodEnd ?? false} checkoutReturned={checkout === "success"} /> : <p>This club is not offering paid memberships yet.</p>}
         <Link className="inline-block text-brand-700 underline" href={`/clubs/${org.handle}`}>View club sessions</Link>
       </Card>

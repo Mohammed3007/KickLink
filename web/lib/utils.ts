@@ -53,6 +53,16 @@ export function formatGameDate(d: Date): string {
   }).format(d);
 }
 
+/** Include the year so annual membership expiry cannot look like today. */
+export function formatMembershipDate(d: Date): string {
+  return new Intl.DateTimeFormat("en-CA", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+    timeZone: APP_TIME_ZONE,
+  }).format(d);
+}
+
 export function formatTime(d: Date): string {
   return new Intl.DateTimeFormat("en-CA", {
     hour: "numeric",

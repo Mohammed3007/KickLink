@@ -40,6 +40,25 @@ export default async function ParticipantsPage({
           </Card>
         </section>
 
+        {game.offers.length > 0 && (
+          <section>
+            <h2 className="mb-2 px-1 text-sm font-semibold uppercase tracking-wide text-ink-3">
+              Spot offers · {game.offers.length}
+            </h2>
+            <Card className="divide-y divide-line-2">
+              {game.offers.map((r) => (
+                <PersonRow
+                  key={r.id}
+                  name={r.user.name}
+                  color={r.user.avatarColor}
+                  you={r.userId === user.id}
+                  offered
+                />
+              ))}
+            </Card>
+          </section>
+        )}
+
         {game.waitlist.length > 0 && (
           <section>
             <h2 className="mb-2 px-1 text-sm font-semibold uppercase tracking-wide text-ink-3">
@@ -69,12 +88,14 @@ function PersonRow({
   you,
   pos,
   attendanceStatus,
+  offered,
 }: {
   name: string;
   color: string;
   you?: boolean;
   pos?: number;
   attendanceStatus?: "PRESENT" | "NO_SHOW" | null;
+  offered?: boolean;
 }) {
   return (
     <div className="flex items-center gap-3 p-3.5">
@@ -85,6 +106,7 @@ function PersonRow({
       )}
       <Avatar name={name} color={color} size={36} />
       <span className="flex-1 font-medium text-ink">{name}</span>
+      {offered && <Badge tone="alert">Offered</Badge>}
       {attendanceStatus === "PRESENT" && <Badge tone="ok">Present</Badge>}
       {attendanceStatus === "NO_SHOW" && <Badge tone="bad">No-show</Badge>}
       {you && <Badge tone="brand">You</Badge>}
