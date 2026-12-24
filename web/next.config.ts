@@ -29,6 +29,7 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },
+      { source: "/api/:path*", headers: [{ key: "Cache-Control", value: "no-store" }] },
       { source: "/:path(reset|verify)", headers: [{ key: "Referrer-Policy", value: "no-referrer" }] },
     ];
   },

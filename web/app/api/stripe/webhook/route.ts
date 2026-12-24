@@ -29,8 +29,7 @@ export async function POST(req: Request) {
   let event: Stripe.Event;
   try {
     event = verifyStripeEvent(stripe, body, sig ?? "", secrets);
-  } catch (err) {
-    void err;
+  } catch {
     return NextResponse.json({ error: "Invalid webhook signature." }, { status: 400 });
   }
   const liveKey = /^(sk|rk)_live_/.test(process.env.STRIPE_SECRET_KEY ?? "");

@@ -48,3 +48,8 @@ test("hosted deployments reject payment and rate-limit bypass flags", () => {
     assert.match(checkProductionConfig({ ...good, VERCEL: "1", [flag]: "true" }).fatal.join(" "), /forbidden/);
   }
 });
+
+test("production deployments reject weak auth secrets and admin bootstrap", () => {
+  assert.match(checkProductionConfig({ ...good, VERCEL_ENV: "production", AUTH_SECRET: "short" }).fatal.join(" "), /AUTH_SECRET/);
+  assert.match(checkProductionConfig({ ...good, VERCEL_ENV: "production", ALLOW_ADMIN_EMAIL_BOOTSTRAP: "true" }).fatal.join(" "), /BOOTSTRAP/);
+});

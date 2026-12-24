@@ -21,7 +21,10 @@ export function checkProductionConfig(env: NodeJS.ProcessEnv = process.env): Con
   const secret = env.AUTH_SECRET?.trim() ?? "";
   if (!secret) fatal.push("AUTH_SECRET is not set.");
   else if (PLACEHOLDER_SECRETS.has(secret)) fatal.push("AUTH_SECRET is still a placeholder value.");
-  else if (secret.length < 32) warnings.push("AUTH_SECRET is short; use `openssl rand -base64 32`.");
+  else if (secret.length < 32) {
+    const message = "AUTH_SECRET is short; use `openssl rand -base64 32`.";
+    (env.VERCEL_ENV === "production" ? fatal : warnings).push(message);
+  }
 
   if (!env.DATABASE_URL?.trim()) fatal.push("DATABASE_URL is not set.");
 
@@ -45,7 +48,7 @@ export function checkProductionConfig(env: NodeJS.ProcessEnv = process.env): Con
     );
   }
   if (!env.RESEND_API_KEY) {
-    warnings.push("RESEND_API_KEY is not set; verification and reset emails are only logged.");
+    warnings.push("RESEND_API_KEY is not set; production verification and reset emails are unavailable.");
   }
   if (!env.CRON_SECRET) {
     warnings.push("CRON_SECRET is not set; /api/cron/sweep is disabled (lapsed holds release only on page views).");
@@ -56,7 +59,7 @@ export function checkProductionConfig(env: NodeJS.ProcessEnv = process.env): Con
     );
   }
   if (env.ALLOW_ADMIN_EMAIL_BOOTSTRAP === "true") {
-    warnings.push("ALLOW_ADMIN_EMAIL_BOOTSTRAP=true; turn it off once a DB admin exists.");
+    (env.VERCEL_ENV === "production" ? fatal : warnings).push("ALLOW_ADMIN_EMAIL_BOOTSTRAP=true; turn it off once a DB admin exists.");
   }
 
   return { fatal, warnings };
