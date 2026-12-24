@@ -13,7 +13,8 @@ const email = z
   .pipe(z.string().email("Enter a valid email").max(254));
 
 // bcrypt only consumes the first 72 UTF-8 bytes, not 72 JavaScript characters.
-const newPassword = z.string().min(8, "Use at least 8 characters").max(72, "Use at most 72 UTF-8 bytes")
+const newPassword = z.string().min(15, "Use at least 15 characters").max(72, "Use at most 72 UTF-8 bytes")
+  .refine((value) => [...value].length >= 15, "Use at least 15 characters")
   .refine((value) => new TextEncoder().encode(value).length <= 72, "Use at most 72 UTF-8 bytes");
 
 export const signInSchema = z.object({
