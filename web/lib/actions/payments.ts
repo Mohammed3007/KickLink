@@ -7,6 +7,7 @@ import { db } from "@/lib/db";
 import { getStripe, platformFeeBps, appUrl } from "@/lib/stripe";
 import { confirmPaidRegistration } from "@/lib/payment-confirm";
 import { isDevPaymentEnabled } from "@/lib/flags";
+import { billingAttemptLimit } from "@/lib/billing-rate-limit";
 import { refundPayment } from "@/lib/refunds";
 import {
   CHECKOUT_HOLD_MINUTES,
@@ -55,6 +56,8 @@ async function ensureProvisionalHold(userId: string, gameId: string): Promise<{ 
 /** Create a Stripe Checkout Session (destination charge to the club). */
 export async function createCheckout(gameId: string): Promise<CheckoutResult> {
   const user = await requireUser();
+  const limited = await billingAttemptLimit(user.id);
+  if (limited) return limited;
   const stripe = getStripe();
   if (!stripe) return { error: "dev-mode" }; // UI falls back to the test path
 
@@ -160,6 +163,8 @@ export async function connectStripe(orgId: string): Promise<CheckoutResult> {
     where: { userId_orgId: { userId: user.id, orgId } },
   });
   if (membership?.role !== "ORGANIZER") return { error: "Not authorized." };
+  const limited = await billingAttemptLimit(user.id);
+  if (limited) return limited;
 
   const stripe = getStripe();
   if (!stripe) return { error: "Stripe isn't configured on this server yet." };

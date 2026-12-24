@@ -42,6 +42,15 @@ test("sign up schema rejects weak inputs", () => {
   assert.equal(signUpSchema.safeParse({ name: "A", email: "bad", password: "short" }).success, false);
 });
 
+test("new passwords cannot silently exceed bcrypt's 72-byte input limit", () => {
+  const base = { name: "Player", email: "player@example.test" };
+  for (const password of ["x".repeat(73), "é".repeat(37)]) {
+    assert.equal(signUpSchema.safeParse({ ...base, password }).success, false);
+    assert.equal(resetPasswordSchema.safeParse({ token: "a".repeat(64), password }).success, false);
+  }
+  assert.equal(signUpSchema.safeParse({ ...base, password: "é".repeat(36) }).success, true);
+});
+
 test("reset password schema requires token and a strong enough password", () => {
   assert.equal(resetPasswordSchema.safeParse({ token: "abcdefghij", password: "newpass123" }).success, true);
   assert.equal(resetPasswordSchema.safeParse({ token: "short", password: "newpass123" }).success, false);

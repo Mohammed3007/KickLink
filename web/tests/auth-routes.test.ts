@@ -7,6 +7,9 @@ test("safeInternalPath rejects external and protocol-relative redirects", () => 
   assert.equal(safeInternalPath("//evil.example"), "/home");
   assert.equal(safeInternalPath("profile"), "/home");
   assert.equal(safeInternalPath("/games"), "/games");
+  assert.equal(safeInternalPath("/\\evil.example"), "/home");
+  assert.equal(safeInternalPath("/\n/evil.example"), "/home");
+  assert.equal(safeInternalPath("/games?id=1#details"), "/games?id=1#details");
 });
 
 test("public routes stay available to signed-out users", () => {

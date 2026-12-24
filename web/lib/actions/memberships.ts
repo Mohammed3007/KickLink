@@ -9,6 +9,7 @@ import { beginMembershipCheckout } from "@/lib/membership-checkout";
 import { enrollMemberInLeague } from "@/lib/league-enrollment";
 import { stripeId, syncClubSubscription } from "@/lib/club-billing";
 import { formDataToSafeObject } from "@/lib/input";
+import { billingAttemptLimit } from "@/lib/billing-rate-limit";
 
 export type MembershipResult = { ok?: boolean; error?: string; url?: string } | undefined;
 
@@ -23,6 +24,8 @@ function refreshClub(handle: string) {
 export async function startClubMembership(orgId: string, plan: "MONTHLY" | "YEARLY"): Promise<MembershipResult> {
   const user = await requireUser();
   if (plan !== "MONTHLY" && plan !== "YEARLY") return { error: "Choose a monthly or yearly plan." };
+  const limited = await billingAttemptLimit(user.id);
+  if (limited) return limited;
   const stripe = getStripe();
   if (!stripe) return { error: "Membership payments are not configured yet. Contact the organizer." };
   try {

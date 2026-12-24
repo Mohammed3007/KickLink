@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { connection } from "next/server";
 import "@fontsource-variable/plus-jakarta-sans";
 import "@fontsource-variable/space-grotesk";
 import { AnalyticsTracker } from "@/components/analytics/analytics-tracker";
@@ -20,9 +21,11 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
+  // A nonce must be fresh for each document, never reused from a static cache.
+  await connection();
   return (
     <html lang="en" className="h-full antialiased">
       <body className="min-h-full">

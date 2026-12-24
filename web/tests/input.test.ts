@@ -60,6 +60,16 @@ test("hasOversizedBody uses content-length without consuming the body", () => {
   assert.equal(hasOversizedBody(req, 100), false);
 });
 
+test("passwords preserve whitespace and Unicode while ordinary text is sanitized", () => {
+  const form = new FormData();
+  const password = "  A\u212B-strong-password  ";
+  form.set("password", password);
+  form.set("name", "  Player  ");
+  const result = formDataToSafeObject(form);
+  assert.equal(result.ok, true);
+  if (result.ok) assert.deepEqual(result.data, { password, name: "Player" });
+});
+
 test("readLimitedText rejects streamed bodies over the byte limit", async () => {
   const req = new Request("https://kick-link.vercel.app/api/test", {
     method: "POST",

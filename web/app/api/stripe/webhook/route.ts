@@ -30,8 +30,12 @@ export async function POST(req: Request) {
   try {
     event = verifyStripeEvent(stripe, body, sig ?? "", secrets);
   } catch (err) {
-    const msg = err instanceof Error ? err.message : "bad signature";
-    return NextResponse.json({ error: msg }, { status: 400 });
+    void err;
+    return NextResponse.json({ error: "Invalid webhook signature." }, { status: 400 });
+  }
+  const liveKey = /^(sk|rk)_live_/.test(process.env.STRIPE_SECRET_KEY ?? "");
+  if (event.livemode !== liveKey) {
+    return NextResponse.json({ error: "Webhook mode mismatch." }, { status: 400 });
   }
 
   // Checkout sessions are created on the platform account (destination
@@ -53,6 +57,9 @@ export async function POST(req: Request) {
       const userId = session.metadata?.userId;
       const gameId = session.metadata?.gameId;
       if (userId && gameId && session.payment_status === "paid") {
+        if (session.currency !== "cad") {
+          return NextResponse.json({ error: "Unexpected checkout currency." }, { status: 400 });
+        }
         const result = await confirmPaidRegistration({
           userId,
           gameId,

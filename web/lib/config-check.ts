@@ -14,6 +14,10 @@ export function checkProductionConfig(env: NodeJS.ProcessEnv = process.env): Con
   const fatal: string[] = [];
   const warnings: string[] = [];
 
+  if (env.VERCEL && [env.ALLOW_DEV_PAYMENTS, env.DISABLE_RATE_LIMITS, env.PLAYWRIGHT_TEST].includes("true")) {
+    fatal.push("Test payment and rate-limit bypass flags are forbidden on Vercel deployments.");
+  }
+
   const secret = env.AUTH_SECRET?.trim() ?? "";
   if (!secret) fatal.push("AUTH_SECRET is not set.");
   else if (PLACEHOLDER_SECRETS.has(secret)) fatal.push("AUTH_SECRET is still a placeholder value.");

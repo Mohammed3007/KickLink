@@ -23,10 +23,14 @@ const securityHeaders = [
 const isVercel = !!process.env.VERCEL;
 
 const nextConfig: NextConfig = {
+  poweredByHeader: false,
   // Pin the workspace root to web/ so tooling never resolves from the repo root.
   turbopack: { root: path.join(__dirname) },
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      { source: "/:path(reset|verify)", headers: [{ key: "Referrer-Policy", value: "no-referrer" }] },
+    ];
   },
   ...(isVercel
     ? {}
