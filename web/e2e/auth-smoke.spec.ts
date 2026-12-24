@@ -35,6 +35,14 @@ test("public marketing content is ready for visitors", async ({ page }) => {
   );
 });
 
+test("direct landing section links stay in view after hydration", async ({ page }) => {
+  for (const anchor of ["features", "how", "clubs"]) {
+    await page.goto(`/#${anchor}`);
+    await page.evaluate(() => document.fonts.ready.then(() => undefined));
+    await expect(page.locator(`#${anchor}`)).toBeInViewport();
+  }
+});
+
 test("auth pages render usable forms", async ({ page }) => {
   await page.goto("/login");
   await expect(page.getByRole("heading", { name: /welcome back/i })).toBeVisible();
