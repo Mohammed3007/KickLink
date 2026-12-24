@@ -26,6 +26,23 @@ test("marketing page exposes primary auth paths", async ({ page }) => {
   );
 });
 
+test("public marketing content is ready for visitors", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("main")).not.toContainText(/\[[A-Z][^\]]*\]/);
+  await expect(page.getByRole("heading", { name: /free to sign up/i })).toBeVisible();
+  await expect(page.getByRole("link", { name: /players create a free account/i })).toContainText(
+    "Clubs set their membership and session fees.",
+  );
+});
+
+test("direct landing section links stay in view after hydration", async ({ page }) => {
+  for (const anchor of ["features", "how", "clubs"]) {
+    await page.goto(`/#${anchor}`);
+    await page.evaluate(() => document.fonts.ready.then(() => undefined));
+    await expect(page.locator(`#${anchor}`)).toBeInViewport();
+  }
+});
+
 test("auth pages render usable forms", async ({ page }) => {
   await page.goto("/login");
   await expect(page.getByRole("heading", { name: /welcome back/i })).toBeVisible();
@@ -91,4 +108,26 @@ test("privacy policy and terms are public and linked from the landing page", asy
 
   await page.goto("/terms");
   await expect(page.getByRole("heading", { name: /terms of service/i })).toBeVisible();
+
+  for (const path of ["/privacy", "/terms"]) {
+    await page.goto(path);
+    await expect(page.getByRole("link", { name: "Features", exact: true, includeHidden: true })).toHaveAttribute("href", "/#features");
+    await expect(page.getByRole("link", { name: "How it works", exact: true, includeHidden: true })).toHaveAttribute("href", "/#how");
+    await expect(page.getByRole("link", { name: "For organizers", exact: true, includeHidden: true })).toHaveAttribute("href", "/#clubs");
+    const header = await page.locator("header").boundingBox();
+    const title = await page.getByRole("heading", { level: 1 }).boundingBox();
+    expect(header).not.toBeNull();
+    expect(title).not.toBeNull();
+    expect(title!.y).toBeGreaterThanOrEqual(header!.y + header!.height);
+  }
+
+  const features = page.getByRole("link", { name: "Features", exact: true });
+  if (await features.isVisible()) {
+    await features.click();
+    await expect(page).toHaveURL(/\/#features$/);
+    await expect(page.locator("#features")).toBeInViewport();
+  } else {
+    await page.getByRole("link", { name: "Fullside home", exact: true }).click();
+    await expect(page).toHaveURL(/\/$/);
+  }
 });

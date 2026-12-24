@@ -62,7 +62,7 @@ export function Contact() {
                 You are on the list.
               </h3>
               <p className="muted" style={{ margin: 0 }}>
-                We will reach out about setting up your club within [RESPONSE TIME].
+                Your request is saved. We will contact you about setting up your club.
               </p>
             </div>
           ) : (

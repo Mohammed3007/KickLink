@@ -8,7 +8,7 @@ import { Ticker } from "@/components/landing/ticker";
 import { Statement } from "@/components/landing/statement";
 import { StepRing } from "@/components/landing/step-ring";
 import { FeatureStack } from "@/components/landing/feature-stack";
-import { Audience, FeaturesIntro, Pricing, Quote } from "@/components/landing/sections";
+import { Audience, FeaturesIntro, Pricing } from "@/components/landing/sections";
 import { Contact } from "@/components/landing/contact";
 import { LandingFooter } from "@/components/landing/landing-footer";
 
@@ -31,7 +31,6 @@ export default function LandingPage() {
           </div>
         </section>
         <Audience />
-        <Quote />
         <Pricing />
         <Contact />
       </main>

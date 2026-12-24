@@ -370,7 +370,7 @@ export function GameDayStory() {
                   <div>
                     <div className="ptitle">Sunday Night 7s</div>
                     <div className="prow2">
-                      <span>[DATE] · [TIME]</span>
+                      <span>Sunday · 7:00 p.m.</span>
                       <span>${PRICE} a spot</span>
                       <span>14 spots</span>
                     </div>
@@ -395,7 +395,7 @@ export function GameDayStory() {
             <div className="sflash" aria-hidden="true" />
             <div className="sready glass">
               <span className="dot" />
-              Lineup ready · Kickoff [TIME]
+              Lineup ready · Kickoff 7:00 p.m.
             </div>
           </div>
         </div>

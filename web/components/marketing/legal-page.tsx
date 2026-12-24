@@ -9,7 +9,7 @@ export function LegalPage({ title, sections }: { title: string; sections: LegalS
     <>
       <SiteHeader />
       <main>
-        <article className="mx-auto max-w-2xl px-5 py-14">
+        <article className="mx-auto max-w-2xl px-5 pb-14 pt-28">
           <h1 className="text-3xl font-bold tracking-[-0.02em] text-ink">{title}</h1>
           <p className="mt-2 text-sm text-ink-3">
             {LEGAL.operator} · Effective {LEGAL.effectiveDate}
