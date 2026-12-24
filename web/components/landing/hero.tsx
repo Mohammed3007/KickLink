@@ -54,7 +54,7 @@ export function Hero() {
               </MagneticLink>
             </div>
             <p className="fine rise" style={d(920)}>
-              Free for players. Built for clubs that play every week.
+              Free player accounts. Club membership and session fees may apply.
             </p>
             <ul className="pills rise" style={d(1000)} aria-label="Sports clubs run on Fullside">
               {SPORTS.map((s) => (
@@ -85,7 +85,7 @@ export function Hero() {
             </div>
             <div className="fc glass" style={{ top: 28, left: 0, ...d(500) }}>
               <strong>Sunday Night 7s</strong>
-              <span>Brewer Park Turf · [TIME]</span>
+              <span>Brewer Park Turf · 7:00 p.m.</span>
             </div>
             <div className="fc glass" style={{ top: 150, right: 0, ...d(1500) }}>
               <strong>$12 per player</strong>

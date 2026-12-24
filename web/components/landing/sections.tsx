@@ -42,28 +42,10 @@ export function Audience() {
   );
 }
 
-export function Quote() {
-  return (
-    <section className="sec">
-      <div className="wrap">
-        <BlurUp>
-          <figure className="qf">
-            <svg width="56" height="44" viewBox="0 0 56 44" aria-hidden="true" style={{ color: "var(--gold)" }}>
-              <path fill="currentColor" d="M0 44V27C0 12 7 3 21 0l3 6c-7 2-11 7-11 14h10v24H0zm32 0V27C32 12 39 3 53 0l3 6c-7 2-11 7-11 14h10v24H32z" />
-            </svg>
-            <blockquote>[ORGANIZER QUOTE: one line on what changed after moving the club to Fullside.]</blockquote>
-            <figcaption>[NAME] · [ROLE], [CLUB]</figcaption>
-          </figure>
-        </BlurUp>
-      </div>
-    </section>
-  );
-}
-
 const PRICES = [
-  { name: "Players", desc: "Join clubs, claim spots and pay for eligible games in the app.", price: "Free", free: true, href: "/signup" },
-  { name: "Organizers", desc: "Games, rosters, waitlists, announcements and attendance in one dashboard.", price: "[PRICE]", href: "#clubs" },
-  { name: "Paid games", desc: "Online game fees routed to the organizer's connected account.", price: "[FEE]", href: "#clubs" },
+  { name: "Players", desc: "Create a free account. Clubs set their membership and session fees.", price: "Free", free: true, href: "/signup" },
+  { name: "Organizers", desc: "Games, rosters, waitlists, announcements and attendance in one dashboard.", price: "Contact us", href: "#clubs" },
+  { name: "Paid games", desc: "Your organizer sets session prices, shown before you pay.", price: "Per game", href: "#clubs" },
 ];
 
 export function Pricing() {
@@ -73,7 +55,7 @@ export function Pricing() {
         <BlurUp>
           <span className="eyebrow">Pricing</span>
           <h2 className="title">
-            Free to play. <span className="hl">Fair to run.</span>
+            Free to sign up. <span className="hl">Fair to run.</span>
           </h2>
         </BlurUp>
         <ul className="prows">

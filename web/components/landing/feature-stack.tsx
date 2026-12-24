@@ -9,27 +9,27 @@ const PANELS: { title: string; body: string; rows: [string, string, Tone][] }[] 
   {
     title: "Private clubs",
     body: "Members stay inside their own organizations, with club-specific rosters, games, announcements and payments.",
-    rows: [["[CLUB NAME]", "Members only", "gd"], ["Sunday Night 7s", "Club game", "mu"], ["Announcements", "Club only", "mu"]],
+    rows: [["Your club", "Members only", "gd"], ["Sunday Night 7s", "Club game", "mu"], ["Announcements", "Club only", "mu"]],
   },
   {
     title: "Game fees handled",
     body: "Players can pay for eligible games online, with money routed to the organizer's connected account.",
-    rows: [["Sunday Night 7s · $12", "Paid", "ok"], ["Routed to [ORGANIZER]", "Connected account", "mu"]],
+    rows: [["Sunday Night 7s · $12", "Paid", "ok"], ["Paid to your club", "Connected account", "mu"]],
   },
   {
     title: "Automatic waitlists",
     body: "When a player drops, the next person can be offered the spot without the organizer rebuilding the lineup.",
-    rows: [["#6 dropped out", "Cancelled", "mu"], ["Next on waitlist", "Spot offered", "gd"], ["[PLAYER] accepted", "Confirmed", "ok"]],
+    rows: [["#6 dropped out", "Cancelled", "mu"], ["Next on waitlist", "Spot offered", "gd"], ["Next player accepted", "Confirmed", "ok"]],
   },
   {
     title: "Fewer no-shows",
     body: "Registration status, attendance, cancellations and audit history give organizers a cleaner operating record.",
-    rows: [["[PLAYER]", "Attended", "ok"], ["[PLAYER]", "Cancelled early", "mu"], ["[PLAYER]", "No-show", "gd"]],
+    rows: [["Player 1", "Attended", "ok"], ["Player 2", "Cancelled early", "mu"], ["Player 3", "No-show", "gd"]],
   },
   {
     title: "Club announcements",
     body: "Send venue changes, jersey reminders and schedule updates from one place instead of chasing group chats.",
-    rows: [["Venue change: [FIELD] tonight", "Sent", "gd"], ["Bring a light and a dark jersey", "Scheduled", "mu"]],
+    rows: [["Venue change: Brewer Park tonight", "Sent", "gd"], ["Bring a light and a dark jersey", "Scheduled", "mu"]],
   },
   {
     title: "Weekly pickup ready",
