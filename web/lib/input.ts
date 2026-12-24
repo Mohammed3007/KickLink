@@ -41,7 +41,9 @@ export function formDataToSafeObject(
     }
 
     const key = sanitizeText(rawKey);
-    const value = sanitizeText(rawValue);
+    // Passwords are opaque credentials: trimming or Unicode normalization
+    // silently changes the user's secret and differs from direct Auth.js POSTs.
+    const value = key === "password" ? rawValue : sanitizeText(rawValue);
     if (!key || key.length > 80) return { ok: false, error: "Malformed form field." };
 
     const fieldBytes = encoder.encode(value).byteLength;

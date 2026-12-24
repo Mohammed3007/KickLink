@@ -78,9 +78,9 @@ export function SignupForm({ delay = 0.38 }: { delay?: number }) {
         type="password"
         label="Password"
         autoComplete="new-password"
-        placeholder="At least 8 characters"
+        placeholder="At least 15 characters"
         required
-        minLength={8}
+        minLength={15}
       />
 
       <SubmitButton />

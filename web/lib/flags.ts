@@ -22,6 +22,9 @@ export function googleClientSecret() {
  * stays off unless explicitly enabled for a staging/demo deployment.
  */
 export function isDevPaymentEnabled() {
+  // Hosted deployments must never turn missing payment credentials into free
+  // confirmations, even if a staging/test toggle was accidentally copied.
+  if (process.env.VERCEL) return false;
   if (isStripeEnabled()) return false;
   return (
     process.env.NODE_ENV !== "production" ||

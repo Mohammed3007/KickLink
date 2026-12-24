@@ -19,7 +19,7 @@ jobs:
     steps:
       - name: Check app and database readiness
         env:
-          APP_URL: ${{ vars.APP_URL || 'https://kick-link.vercel.app' }}
+          APP_URL: ${{ vars.APP_URL || 'https://fullside.net' }}
         run: |
           response_file="$(mktemp)"
           trap 'rm -f "$response_file"' EXIT

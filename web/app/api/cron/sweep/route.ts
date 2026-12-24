@@ -35,6 +35,9 @@ export async function GET(req: Request) {
   const refunds = await processDueRefunds();
   const analyticsPurged = await purgeOldAnalytics();
   const rateLimitsPurged = await purgeStaleRateLimits();
+  const expired = { expiresAt: { lte: new Date() } };
+  await db.emailVerificationToken.deleteMany({ where: expired });
+  await db.passwordResetToken.deleteMany({ where: expired });
   // Organizer enquiries: kept 24 months, as the privacy policy states.
   const leadsPurged = (
     await db.organizerLead.deleteMany({ where: { createdAt: { lt: new Date(Date.now() - 730 * 24 * 60 * 60 * 1000) } } })

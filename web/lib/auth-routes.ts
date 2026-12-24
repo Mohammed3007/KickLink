@@ -10,7 +10,8 @@ export const PUBLIC_ROUTES = new Set([
 ]);
 
 export function safeInternalPath(path: string) {
-  if (!path.startsWith("/") || path.startsWith("//")) return "/home";
+  if (!path.startsWith("/") || path.startsWith("//") || /[\\\u0000-\u0020\u007f]/.test(path)) return "/home";
+  if (new URL(path, "https://fullside.invalid").origin !== "https://fullside.invalid") return "/home";
   return path;
 }
 

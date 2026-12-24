@@ -17,6 +17,7 @@ import {
   consumePasswordResetToken,
   createEmailVerificationToken,
   createPasswordResetToken,
+  tokenDigest,
 } from "@/lib/tokens";
 import { sendPasswordResetEmail, sendVerificationEmail } from "@/lib/email";
 import {
@@ -81,7 +82,7 @@ async function limitAuthForm(
 }
 
 function logAuthFailure(scope: string, error: unknown) {
-  console.error(`${scope} failed`, error);
+  console.error(JSON.stringify({ level: "error", msg: "auth_action_failed", scope, name: error instanceof Error ? error.name : "Error" }));
   return { error: setupError };
 }
 
@@ -100,15 +101,6 @@ export async function authenticate(
     const limit = await limitAuthForm("login_form", email);
     if (!limit.ok) return { error: rateLimitMessage(limit) };
 
-    const user = await db.user.findUnique({ where: { email } });
-    if (user && user.passwordHash && !user.emailVerified) {
-      return {
-        error: "Please verify your email - check your inbox for the link.",
-        needsVerification: true,
-        email,
-      };
-    }
-
     await signIn("credentials", {
       email,
       password: parsed.data.password,
@@ -117,7 +109,7 @@ export async function authenticate(
     await clearRateLimit("login_form", `${email}|${await requestIp()}`);
   } catch (error) {
     if (error instanceof AuthError) {
-      return { error: "Invalid email or password." };
+      return { error: "Invalid email or password. If you haven't verified your email, check your inbox.", needsVerification: true, email };
     }
     return logAuthFailure("Login", error);
   }
@@ -150,7 +142,7 @@ export async function register(
         await sendVerificationEmail(normalized, token);
         return { ok: true, email: normalized };
       }
-      return { error: "That email is already registered. Try logging in." };
+      return { ok: true, email: normalized };
     }
 
     const passwordHash = await bcrypt.hash(password, 12);
@@ -183,7 +175,7 @@ export async function resendVerification(email: string) {
       await sendVerificationEmail(user.email, token);
     }
   } catch (error) {
-    console.error("Resend verification failed", error);
+    logAuthFailure("Resend verification", error);
   }
   return { ok: true };
 }
@@ -230,7 +222,7 @@ export async function resetPassword(
   try {
     const limit = await checkRateLimit({
       scope: "password_reset_consume",
-      identifier: parsed.data.token,
+      identifier: tokenDigest(parsed.data.token),
       ...AUTH_RATE_LIMIT,
     });
     if (!limit.ok) return { error: rateLimitMessage(limit) };

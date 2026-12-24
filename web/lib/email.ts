@@ -14,6 +14,11 @@ type Mail = { to: string; subject: string; html: string; text: string; replyTo?:
 
 async function send({ to, subject, html, text, replyTo }: Mail) {
   if (!resend) {
+    if (process.env.NODE_ENV === "production") {
+      // Never put reset links, verification credentials or personal data in
+      // production logs when a provider configuration is missing.
+      throw new Error("Email delivery is not configured.");
+    }
     // Dev fallback: no email provider configured — log so the flow still works.
     console.log(
       `\n📧 [dev email — set RESEND_API_KEY to send for real]\n  To: ${to}\n  Subject: ${subject}\n  ${text}\n`
@@ -23,8 +28,8 @@ async function send({ to, subject, html, text, replyTo }: Mail) {
   // Resend reports failures in the result rather than throwing.
   const { error } = await resend.emails.send({ from: FROM, to, subject, html, text, replyTo });
   if (error) {
-    console.error(JSON.stringify({ level: "error", msg: "email_send_failed", subject, error }));
-    throw new Error(`Email send failed: ${error.message}`);
+    console.error(JSON.stringify({ level: "error", msg: "email_send_failed", name: error.name }));
+    throw new Error("Email delivery failed.");
   }
 }
 

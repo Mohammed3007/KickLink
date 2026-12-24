@@ -68,6 +68,7 @@ export function normalizeRateLimitIdentifier(identifier: string) {
 
 export function rateLimitBypassEnabled() {
   return (
+    !process.env.VERCEL &&
     process.env.PLAYWRIGHT_TEST === "true" &&
     process.env.DISABLE_RATE_LIMITS === "true"
   );
@@ -114,49 +115,54 @@ export async function checkRateLimit(config: LimitConfig): Promise<RateLimitResu
   const identifier = normalizeRateLimitIdentifier(config.identifier);
   if (!identifier) return { ok: false, retryAfterSeconds: Math.ceil(config.blockMs / 1000) };
 
-  const now = new Date();
-  const existing = await db.rateLimitBucket.findUnique({
-    where: { scope_identifier: { scope: config.scope, identifier } },
-  });
-
-  if (existing?.blockedUntil && existing.blockedUntil > now) {
-    return {
-      ok: false,
-      retryAfterSeconds: Math.ceil((existing.blockedUntil.getTime() - now.getTime()) / 1000),
-    };
-  }
-
-  const next = nextRateLimitState(existing, config, now);
-
-  if (!existing || next.attempts === 1) {
-    await db.rateLimitBucket.upsert({
+  // Serialize the entire read/modify/write, including the first insert. A
+  // process-local mutex cannot protect concurrent serverless instances.
+  return db.$transaction(async (tx) => {
+    await tx.$queryRaw`SELECT 1 AS locked FROM pg_advisory_xact_lock(hashtextextended(${`${config.scope}:${identifier}`}, 0))`;
+    const now = new Date();
+    const existing = await tx.rateLimitBucket.findUnique({
       where: { scope_identifier: { scope: config.scope, identifier } },
-      create: {
-        scope: config.scope,
-        identifier,
-        attempts: next.attempts,
-        windowStart: next.windowStart,
-        blockedUntil: next.blockedUntil,
-      },
-      update: {
-        attempts: next.attempts,
-        windowStart: next.windowStart,
-        blockedUntil: next.blockedUntil,
-      },
     });
+
+    if (existing?.blockedUntil && existing.blockedUntil > now) {
+      return {
+        ok: false,
+        retryAfterSeconds: Math.ceil((existing.blockedUntil.getTime() - now.getTime()) / 1000),
+      };
+    }
+
+    const next = nextRateLimitState(existing, config, now);
+
+    if (!existing || next.attempts === 1) {
+      await tx.rateLimitBucket.upsert({
+        where: { scope_identifier: { scope: config.scope, identifier } },
+        create: {
+          scope: config.scope,
+          identifier,
+          attempts: next.attempts,
+          windowStart: next.windowStart,
+          blockedUntil: next.blockedUntil,
+        },
+        update: {
+          attempts: next.attempts,
+          windowStart: next.windowStart,
+          blockedUntil: next.blockedUntil,
+        },
+      });
+      return { ok: true };
+    }
+
+    await tx.rateLimitBucket.update({
+      where: { id: existing.id },
+      data: { attempts: next.attempts, blockedUntil: next.blockedUntil },
+    });
+
+    if (!next.allowed) {
+      return { ok: false, retryAfterSeconds: Math.ceil(config.blockMs / 1000) };
+    }
+
     return { ok: true };
-  }
-
-  await db.rateLimitBucket.update({
-    where: { id: existing.id },
-    data: { attempts: next.attempts, blockedUntil: next.blockedUntil },
   });
-
-  if (!next.allowed) {
-    return { ok: false, retryAfterSeconds: Math.ceil(config.blockMs / 1000) };
-  }
-
-  return { ok: true };
 }
 
 export async function clearRateLimit(scope: string, identifier: string) {

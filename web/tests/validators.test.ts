@@ -20,7 +20,7 @@ test("sign in and sign up schemas accept valid credentials", () => {
     signUpSchema.safeParse({
       name: "Daniel Profile",
       email: "new-player@kicklink.app",
-      password: "strong-pass",
+      password: "strong-password-123",
     }).success,
     true
   );
@@ -42,9 +42,26 @@ test("sign up schema rejects weak inputs", () => {
   assert.equal(signUpSchema.safeParse({ name: "A", email: "bad", password: "short" }).success, false);
 });
 
+test("new passwords cannot silently exceed bcrypt's 72-byte input limit", () => {
+  const base = { name: "Player", email: "player@example.test" };
+  for (const password of ["x".repeat(73), "é".repeat(37)]) {
+    assert.equal(signUpSchema.safeParse({ ...base, password }).success, false);
+    assert.equal(resetPasswordSchema.safeParse({ token: "a".repeat(64), password }).success, false);
+  }
+  assert.equal(signUpSchema.safeParse({ ...base, password: "é".repeat(36) }).success, true);
+});
+
 test("reset password schema requires token and a strong enough password", () => {
-  assert.equal(resetPasswordSchema.safeParse({ token: "abcdefghij", password: "newpass123" }).success, true);
-  assert.equal(resetPasswordSchema.safeParse({ token: "short", password: "newpass123" }).success, false);
+  assert.equal(resetPasswordSchema.safeParse({ token: "abcdefghij", password: "new-password-1234" }).success, true);
+  assert.equal(resetPasswordSchema.safeParse({ token: "short", password: "new-password-1234" }).success, false);
+});
+
+test("new passwords require 15 characters without changing legacy sign-in", () => {
+  const base = { name: "Player", email: "player@example.test" };
+  assert.equal(signUpSchema.safeParse({ ...base, password: "x".repeat(14) }).success, false);
+  assert.equal(signUpSchema.safeParse({ ...base, password: "🔒".repeat(8) }).success, false);
+  assert.equal(signUpSchema.safeParse({ ...base, password: "a long unique passphrase" }).success, true);
+  assert.equal(signInSchema.safeParse({ email: base.email, password: "old-pass" }).success, true);
 });
 
 test("game schema supports multi-sport games and larger capacities", () => {

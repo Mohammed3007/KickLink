@@ -19,6 +19,9 @@ import { googleClientId, googleClientSecret } from "@/lib/flags";
 const googleId = googleClientId();
 const googleSecret = googleClientSecret();
 const googleEnabled = !!(googleId && googleSecret);
+// Public dummy value, not an account credential. Keep failed lookups on the
+// same bcrypt work path rather than immediately disclosing account existence.
+const DUMMY_PASSWORD_HASH = "$2b$12$NuBj7X.WzBZ0AOwkUgYu6eqJNwLgLgxn.l02csGT0W/.u.Z.2LfVK";
 
 const credentials = Credentials({
   credentials: {
@@ -50,11 +53,8 @@ const credentials = Credentials({
     const user = await db.user.findUnique({
       where: { email: normalizedEmail },
     });
-    if (!user?.passwordHash) return null; // no password (OAuth-only) or no user
-    if (!user.emailVerified) return null; // must verify first
-
-    const ok = await bcrypt.compare(password, user.passwordHash);
-    if (!ok) return null;
+    const ok = await bcrypt.compare(password, user?.passwordHash ?? DUMMY_PASSWORD_HASH);
+    if (!user?.passwordHash || !user.emailVerified || !ok) return null;
 
     await clearRateLimit("credentials_login", normalizedEmail);
     return {

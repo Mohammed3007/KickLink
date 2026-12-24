@@ -12,6 +12,11 @@ const email = z
   .transform((value) => sanitizeText(value).toLowerCase())
   .pipe(z.string().email("Enter a valid email").max(254));
 
+// bcrypt only consumes the first 72 UTF-8 bytes, not 72 JavaScript characters.
+const newPassword = z.string().min(15, "Use at least 15 characters").max(72, "Use at most 72 UTF-8 bytes")
+  .refine((value) => [...value].length >= 15, "Use at least 15 characters")
+  .refine((value) => new TextEncoder().encode(value).length <= 72, "Use at most 72 UTF-8 bytes");
+
 export const signInSchema = z.object({
   email,
   password: z.string().max(100, "Password is too long").min(1, "Password is required"),
@@ -21,10 +26,7 @@ export const signInSchema = z.object({
 export const signUpSchema = z.object({
   name: text(60).pipe(z.string().min(2, "Name is too short")),
   email,
-  password: z
-    .string()
-    .min(8, "Use at least 8 characters")
-    .max(100, "Password is too long"),
+  password: newPassword,
 });
 
 export const forgotPasswordSchema = z.object({
@@ -33,10 +35,7 @@ export const forgotPasswordSchema = z.object({
 
 export const resetPasswordSchema = z.object({
   token: text(500).pipe(z.string().min(10)),
-  password: z
-    .string()
-    .min(8, "Use at least 8 characters")
-    .max(100, "Password is too long"),
+  password: newPassword,
 });
 
 export const createGameSchema = z.object({

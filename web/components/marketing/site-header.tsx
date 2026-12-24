@@ -41,7 +41,7 @@ export function SiteHeader() {
 
         <nav className="hidden items-center gap-8 md:flex">
           {NAV.map((n) => (
-            <a
+            <Link
               key={n.href}
               href={n.href}
               className={cn(
@@ -50,7 +50,7 @@ export function SiteHeader() {
               )}
             >
               {n.label}
-            </a>
+            </Link>
           ))}
         </nav>
 
