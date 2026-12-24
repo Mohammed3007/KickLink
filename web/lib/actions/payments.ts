@@ -184,7 +184,7 @@ export async function connectStripe(orgId: string): Promise<CheckoutResult> {
           transfers: { requested: true },
         },
         metadata: { orgId },
-      });
+      }, { idempotencyKey: `connect_${orgId}` });
       accountId = account.id;
       await db.organization.update({
         where: { id: orgId },
